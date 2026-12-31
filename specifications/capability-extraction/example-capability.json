@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "id": "STRATA-RESTORE-001",
+  "title": "Create a named restore point",
+  "summary": "An authorised operator can request a named restore point for a selected managed resource and receive a recorded outcome that can be inspected later.",
+  "status": "draft",
+  "actors": [
+    {
+      "id": "operator",
+      "kind": "human",
+      "description": "A user authorised to manage restore points."
+    },
+    {
+      "id": "restore-service",
+      "kind": "internal_system",
+      "description": "The system component responsible for coordinating restore-point creation."
+    }
+  ],
+  "behaviours": [
+    {
+      "id": "create-request",
+      "trigger": "The operator submits a valid resource selection and restore-point name.",
+      "preconditions": [
+        "The operator is authenticated.",
+        "The selected resource is in scope and eligible."
+      ],
+      "observable_result": "The system reports whether the request was accepted and provides a stable reference when creation succeeds.",
+      "postconditions": [
+        "A successful result can be queried by its stable reference."
+      ],
+      "failure_modes": [
+        "Invalid resource selection",
+        "Insufficient permission",
+        "Creation failure"
+      ],
+      "evidence_refs": []
+    }
+  ],
+  "evidence_refs": [],
+  "assumptions": [
+    {
+      "statement": "Restore-point creation is asynchronous for at least some resource types.",
+      "status": "unverified",
+      "evidence_refs": []
+    }
+  ],
+  "constraints": [],
+  "dependencies": [],
+  "non_goals": [
+    "This record does not prescribe storage format, snapshot implementation or internal orchestration."
+  ],
+  "confidence": {
+    "level": "low",
+    "rationale": "Illustrative draft record only. It is not a claim about an inspected Strata implementation."
+  },
+  "source_assessment_id": "PENDING-ASSESSMENT",
+  "specification_version": "0.1.0",
+  "review": {
+    "decision": "pending",
+    "rationale": "Example only. Replace with evidence-backed project content before acceptance."
+  }
+}

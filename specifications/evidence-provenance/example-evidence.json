@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "id": "EVD-STRATA-0001",
+  "evidence_class": "external_reference",
+  "origin": {
+    "kind": "git_repository",
+    "identifier": "https://github.com/example/project",
+    "revision": "REPLACE-WITH-VERIFIED-COMMIT",
+    "path_or_location": "README.md",
+    "publisher_or_owner": "REPLACE-WITH-VERIFIED-OWNER",
+    "accessed_at": "2026-12-31T00:00:00Z"
+  },
+  "collection": {
+    "method": "Read approved repository README through an authorised read-only interface.",
+    "collected_at": "2026-12-31T00:00:00Z",
+    "environment": "Illustrative record only; replace with actual collection environment.",
+    "tool_name": "REPLACE-WITH-TOOL",
+    "tool_version": "REPLACE-WITH-VERSION"
+  },
+  "collector": {
+    "role": "research_operator",
+    "identity_ref": "REPLACE-WITH-ACCOUNTABLE-IDENTITY"
+  },
+  "integrity": {
+    "verification_status": "not_computed"
+  },
+  "handling": {
+    "classification": "internal",
+    "permitted_use": [
+      "analysis"
+    ],
+    "retention_policy_ref": "PENDING-RETENTION-POLICY"
+  },
+  "transformations": [
+    {
+      "operation": "No transformation. Example metadata only.",
+      "performed_at": "2026-12-31T00:00:00Z"
+    }
+  ],
+  "relationships": [],
+  "limitations": [
+    "Illustrative placeholder. Does not identify or assert facts about a real source.",
+    "No digest has been computed.",
+    "Access and licence terms have not been assessed."
+  ],
+  "review": {
+    "decision": "pending",
+    "rationale": "Example only. Do not use as project evidence."
+  }
+}

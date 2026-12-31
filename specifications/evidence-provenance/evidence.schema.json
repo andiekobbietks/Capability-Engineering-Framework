@@ -1,0 +1,312 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cef.example/specifications/evidence-provenance/evidence.schema.json",
+  "title": "CEF Evidence Record",
+  "description": "Provenance metadata for evidence used in CEF. The example $id is a placeholder until CEF controls a stable namespace.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "evidence_class",
+    "origin",
+    "collection",
+    "collector",
+    "integrity",
+    "handling",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^EVD-[A-Z0-9]+-[0-9]{4,}$"
+    },
+    "evidence_class": {
+      "enum": [
+        "direct_observation",
+        "source_artifact",
+        "test_result",
+        "runtime_record",
+        "human_attestation",
+        "external_reference",
+        "derived_analysis"
+      ]
+    },
+    "origin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "identifier"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "git_repository",
+            "web_resource",
+            "local_artifact",
+            "system_under_test",
+            "human_statement",
+            "test_harness",
+            "other"
+          ]
+        },
+        "identifier": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string"
+        },
+        "path_or_location": {
+          "type": "string"
+        },
+        "publisher_or_owner": {
+          "type": "string"
+        },
+        "accessed_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "collection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "collected_at",
+        "environment"
+      ],
+      "properties": {
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "collected_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "environment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tool_name": {
+          "type": "string"
+        },
+        "tool_version": {
+          "type": "string"
+        },
+        "parameters_ref": {
+          "type": "string"
+        },
+        "operator_notes": {
+          "type": "string"
+        }
+      }
+    },
+    "collector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "identity_ref"
+      ],
+      "properties": {
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identity_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "agent_or_service_id": {
+          "type": "string"
+        }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "verification_status"
+      ],
+      "properties": {
+        "digest_algorithm": {
+          "enum": [
+            "sha256",
+            "sha384",
+            "sha512",
+            "other"
+          ]
+        },
+        "digest_value": {
+          "type": "string",
+          "pattern": "^[A-Fa-f0-9]+$"
+        },
+        "canonicalisation": {
+          "type": "string"
+        },
+        "verification_status": {
+          "enum": [
+            "not_applicable",
+            "not_computed",
+            "verified",
+            "mismatch",
+            "unverified"
+          ]
+        },
+        "storage_ref": {
+          "type": "string"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "handling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "classification",
+        "permitted_use",
+        "retention_policy_ref"
+      ],
+      "properties": {
+        "classification": {
+          "enum": [
+            "public",
+            "internal",
+            "confidential",
+            "restricted",
+            "personal_data",
+            "special_category_data"
+          ]
+        },
+        "permitted_use": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "analysis",
+              "capability_specification",
+              "implementation_reference",
+              "verification",
+              "legal_review",
+              "other"
+            ]
+          }
+        },
+        "licence_or_terms_ref": {
+          "type": "string"
+        },
+        "access_policy_ref": {
+          "type": "string"
+        },
+        "retention_policy_ref": {
+          "type": "string"
+        },
+        "redactions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "transformations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operation",
+          "performed_at"
+        ],
+        "properties": {
+          "operation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "performed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tool": {
+            "type": "string"
+          },
+          "output_evidence_ref": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "target_id",
+          "relationship"
+        ],
+        "properties": {
+          "target_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relationship": {
+            "enum": [
+              "supports",
+              "partially_supports",
+              "contradicts",
+              "derived_from",
+              "supersedes",
+              "context_for"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewer": {
+          "type": "string"
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "decision": {
+          "enum": [
+            "pending",
+            "accepted",
+            "rejected",
+            "superseded"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
