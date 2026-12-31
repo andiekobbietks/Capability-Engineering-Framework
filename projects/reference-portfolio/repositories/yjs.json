@@ -1,0 +1,34 @@
+{
+  "id": "CEF-REPO-YJS",
+  "canonical_url": "https://github.com/yjs/yjs",
+  "owner": "yjs",
+  "repository_name": "yjs",
+  "source_kind": "third_party_upstream",
+  "upstream_repository_id": null,
+  "fork_relationship": "not_a_fork",
+  "pinned_revision": null,
+  "default_branch": "main",
+  "role": "reference_candidate",
+  "status": "assessment_pending",
+  "licence_status": "known",
+  "licence_identifier": "MIT",
+  "terms_url": null,
+  "source_assessment_id": "SRC-RESTORE-0002",
+  "research_scope": [
+    "Document snapshots and version history",
+    "Undo and redo semantics",
+    "Snapshot representation and state evolution"
+  ],
+  "known_restrictions": [
+    "CRDT collaboration and concurrent merge behaviour are outside the initial Restore Point scope.",
+    "Treat Yjs as a reference for snapshot/history concepts, not as a proposed runtime dependency."
+  ],
+  "discovered_at": "2026-12-31T03:37:00Z",
+  "last_reviewed_at": "2026-12-31T03:37:00Z",
+  "notes": [
+    "Candidate recovered from the previously agreed five-repository Strata Restore Point shortlist.",
+    "Only repository README, top-level licence and/or package metadata were reviewed for intake. No source-code inspection, execution, benchmarking or copying is authorised.",
+    "Revision is not pinned. Pin an exact commit before any approved research."
+  ],
+  "specification_version": "0.1.0"
+}
