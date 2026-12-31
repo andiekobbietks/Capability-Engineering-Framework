@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0.0",
+  "id": "SRC-STRATA-0001",
+  "source": {
+    "name": "Example source placeholder",
+    "source_type": "git_repository",
+    "canonical_location": "https://github.com/example/project",
+    "revision_or_version": "REPLACE-WITH-VERIFIED-REVISION",
+    "owner_status": "unknown",
+    "discovered_at": "2026-12-31T00:00:00Z",
+    "access_requirements": []
+  },
+  "project_scope": {
+    "project_id": "strata-restore",
+    "purpose": "Illustrative example only; no real source has been assessed.",
+    "capability_scope": [
+      "restore-point capability"
+    ],
+    "jurisdiction": [
+      "United Kingdom"
+    ]
+  },
+  "authority_and_terms": {
+    "access_authority": "unknown",
+    "licence_status": "unclear",
+    "terms_status": "not_reviewed",
+    "evidence_refs": [],
+    "legal_review_required": true,
+    "notes": "Placeholder. This assessment is not approved."
+  },
+  "methods": [
+    {
+      "method": "read_source_files",
+      "disposition": "unclear_legal_review_required",
+      "conditions": [],
+      "rationale": "No authority or licence assessment has been completed.",
+      "evidence_refs": []
+    }
+  ],
+  "clean_room_boundary": {
+    "source_inspectors": [
+      "TBD"
+    ],
+    "implementation_access": "no_source_access",
+    "workspace_separation": "TBD before any research begins.",
+    "permitted_handoff": [
+      "Approved implementation-neutral capability specifications only."
+    ],
+    "prohibited_handoff": [
+      "Source code and restricted expressive content."
+    ],
+    "exception_process": "Project owner approval and legal review where required."
+  },
+  "execution_profile": {
+    "profile_id": "CEF-RESEARCH-RO-PENDING",
+    "filesystem_mode": "unknown",
+    "credential_scope": "unknown",
+    "network_policy": "unknown",
+    "tool_allowlist": [],
+    "enforcement_status": "unknown",
+    "evidence_refs": [],
+    "limitations": [
+      "No enforcement has been verified."
+    ]
+  },
+  "risks": [
+    {
+      "id": "R-001",
+      "description": "Access authority, licence and terms have not been assessed.",
+      "severity": "high",
+      "treatment": "Hold source inspection pending assessment and approval.",
+      "status": "open",
+      "owner": "Project owner"
+    }
+  ],
+  "disposition": "on_hold",
+  "approval": {
+    "approver": "NOT APPROVED",
+    "decision_date": "2026-12-31T00:00:00Z",
+    "scope": "None. Placeholder only.",
+    "conditions": [
+      "Do not inspect this source using this example record."
+    ],
+    "expires_at": null,
+    "decision_rationale": "Example record is intentionally on hold."
+  },
+  "review_triggers": [
+    "Source revision or licence changes",
+    "Project purpose or capability scope changes",
+    "Research method or jurisdiction changes",
+    "Execution profile changes"
+  ]
+}

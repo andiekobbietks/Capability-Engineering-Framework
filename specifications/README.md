@@ -6,7 +6,7 @@ This directory contains versioned, machine-readable and human-readable contracts
 |---|---|---:|---|
 | Capability extraction | CEF-SPEC-CAP-001 | 0.1.0 | Draft |
 | Evidence and provenance | CEF-SPEC-EVD-001 | 0.1.0 | Draft |
-| Clean-room source assessment | CEF-PROC-CR-001 | 0.1.0 | Draft |
+| Clean-room source assessment | CEF-PROC-CR-001 | 0.1.0 | Draft |\n| Source assessment record | CEF-SCHEMA-CR-001 | 0.1.0 | Draft |
 
 ## Conformance principles
 - A schema validates structure, not truth, legality or completeness.

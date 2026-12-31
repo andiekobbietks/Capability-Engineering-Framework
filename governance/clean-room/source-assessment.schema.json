@@ -1,0 +1,462 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cef.example/governance/clean-room/source-assessment.schema.json",
+  "title": "CEF Source Assessment",
+  "description": "Structured decision record for assessing a third-party source and proposed research methods. The example $id is a placeholder.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "source",
+    "project_scope",
+    "authority_and_terms",
+    "methods",
+    "clean_room_boundary",
+    "execution_profile",
+    "risks",
+    "disposition",
+    "approval",
+    "review_triggers"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^SRC-[A-Z0-9]+-[0-9]{4,}$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "source_type",
+        "canonical_location",
+        "revision_or_version",
+        "owner_status",
+        "discovered_at"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_type": {
+          "enum": [
+            "git_repository",
+            "package",
+            "api",
+            "hosted_service",
+            "documentation",
+            "binary",
+            "dataset",
+            "other"
+          ]
+        },
+        "canonical_location": {
+          "type": "string",
+          "format": "uri"
+        },
+        "revision_or_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner_or_publisher": {
+          "type": "string"
+        },
+        "owner_status": {
+          "enum": [
+            "identified",
+            "partially_identified",
+            "unknown"
+          ]
+        },
+        "discovered_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "access_requirements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "project_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_id",
+        "purpose",
+        "capability_scope",
+        "jurisdiction"
+      ],
+      "properties": {
+        "project_id": {
+          "type": "string"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 10
+        },
+        "capability_scope": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "jurisdiction": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "authority_and_terms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "access_authority",
+        "licence_status",
+        "terms_status",
+        "evidence_refs",
+        "legal_review_required"
+      ],
+      "properties": {
+        "access_authority": {
+          "enum": [
+            "owned",
+            "express_permission",
+            "public_access_only",
+            "contractual_access",
+            "unknown",
+            "not_authorised"
+          ]
+        },
+        "licence_status": {
+          "enum": [
+            "identified",
+            "no_licence_found",
+            "conflicting",
+            "unclear",
+            "not_applicable"
+          ]
+        },
+        "licence_identifier": {
+          "type": "string"
+        },
+        "terms_status": {
+          "enum": [
+            "reviewed",
+            "not_found",
+            "not_reviewed",
+            "conflicting",
+            "unclear",
+            "not_applicable"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "legal_review_required": {
+          "type": "boolean"
+        },
+        "legal_review_ref": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "methods": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "method",
+          "disposition",
+          "conditions",
+          "rationale"
+        ],
+        "properties": {
+          "method": {
+            "enum": [
+              "read_source_files",
+              "run_software",
+              "interact_with_service",
+              "use_api",
+              "automated_testing",
+              "benchmarking",
+              "scraping",
+              "reverse_engineering",
+              "decompilation",
+              "disassembly",
+              "copy_snippets",
+              "retain_screenshots",
+              "retain_logs",
+              "redistribute_derived_artifacts",
+              "other"
+            ]
+          },
+          "disposition": {
+            "enum": [
+              "permitted",
+              "permitted_with_conditions",
+              "prohibited",
+              "unclear_legal_review_required"
+            ]
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "clean_room_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_inspectors",
+        "implementation_access",
+        "workspace_separation",
+        "permitted_handoff",
+        "prohibited_handoff",
+        "exception_process"
+      ],
+      "properties": {
+        "source_inspectors": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "implementation_access": {
+          "enum": [
+            "no_source_access",
+            "restricted_source_access",
+            "same_person_or_agent",
+            "not_applicable"
+          ]
+        },
+        "workspace_separation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "permitted_handoff": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "prohibited_handoff": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exception_process": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "execution_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile_id",
+        "filesystem_mode",
+        "credential_scope",
+        "network_policy",
+        "tool_allowlist",
+        "enforcement_status",
+        "evidence_refs"
+      ],
+      "properties": {
+        "profile_id": {
+          "type": "string"
+        },
+        "filesystem_mode": {
+          "enum": [
+            "read_only",
+            "scoped_write",
+            "isolated_workspace",
+            "not_applicable",
+            "unknown"
+          ]
+        },
+        "credential_scope": {
+          "enum": [
+            "read_only",
+            "scoped_write",
+            "admin",
+            "none",
+            "unknown"
+          ]
+        },
+        "network_policy": {
+          "enum": [
+            "allowlisted",
+            "restricted",
+            "disabled",
+            "unrestricted",
+            "unknown"
+          ]
+        },
+        "tool_allowlist": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "enforcement_status": {
+          "enum": [
+            "verified",
+            "partially_verified",
+            "not_enforced",
+            "unknown"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "description",
+          "severity",
+          "treatment",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "low",
+              "moderate",
+              "high",
+              "critical"
+            ]
+          },
+          "treatment": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "mitigated",
+              "accepted",
+              "transferred",
+              "closed"
+            ]
+          },
+          "owner": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "disposition": {
+      "enum": [
+        "approved",
+        "approved_with_conditions",
+        "on_hold",
+        "rejected",
+        "expired"
+      ]
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "approver",
+        "decision_date",
+        "scope",
+        "conditions",
+        "expires_at"
+      ],
+      "properties": {
+        "approver": {
+          "type": "string"
+        },
+        "decision_date": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "expires_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "decision_rationale": {
+          "type": "string"
+        }
+      }
+    },
+    "review_triggers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
