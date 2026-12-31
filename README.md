@@ -91,6 +91,9 @@ See:
 - [Roadmap](ROADMAP.md)
 - [Specifications](specifications/README.md)
 - [Strata Restore Point case study](projects/strata-restore/README.md)
+- [Reusable case-study template](templates/capability-engineering-case-study/README.md)
+- [Capability extraction skill](skills/capability-extraction/SKILL.md)
+- [Article: Design documents, skills and reusable SDKs](docs/articles/design-documents-skills-to-reusable-sdks.md)
 - [Skill engineering standard](governance/SKILL-ENGINEERING-STANDARD.md)
 - [ChatGPT and GitHub MCP operating model](adapters/chatgpt/github-mcp.md)
 
