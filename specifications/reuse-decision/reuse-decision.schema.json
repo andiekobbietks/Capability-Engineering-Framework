@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cef.example/specifications/reuse-decision/reuse-decision.schema.json",
+  "title": "CEF Capability Reuse Decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "capability_refs",
+    "decision",
+    "rationale",
+    "permission_basis",
+    "licence_review_status",
+    "risks",
+    "conditions",
+    "status",
+    "specification_version"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^CEF-REUSE-[A-Z0-9-]+$"
+    },
+    "capability_refs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "comparison_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "decision": {
+      "enum": [
+        "reuse",
+        "adapt",
+        "independent_implementation",
+        "defer",
+        "reject"
+      ]
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "permission_basis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "licence_review_status": {
+      "enum": [
+        "approved",
+        "conditional",
+        "unclear",
+        "not_assessed",
+        "not_applicable"
+      ]
+    },
+    "technical_fit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "estimated_integration_cost": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "neutral_specification_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "clean_room_boundary_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "approver": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "decided_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "under_review",
+        "approved",
+        "on_hold",
+        "rejected",
+        "superseded"
+      ]
+    },
+    "specification_version": {
+      "const": "0.1.0"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "independent_implementation"
+          }
+        },
+        "required": [
+          "decision"
+        ]
+      },
+      "then": {
+        "required": [
+          "neutral_specification_ref"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "enum": [
+              "reuse",
+              "adapt"
+            ]
+          }
+        },
+        "required": [
+          "decision"
+        ]
+      },
+      "then": {
+        "properties": {
+          "licence_review_status": {
+            "enum": [
+              "approved",
+              "conditional"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

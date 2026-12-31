@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cef.example/specifications/repository-register/repository.schema.json",
+  "title": "CEF Reference Repository Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "canonical_url",
+    "source_kind",
+    "role",
+    "status",
+    "licence_status",
+    "source_assessment_id",
+    "specification_version"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^CEF-REPO-[A-Z0-9-]+$"
+    },
+    "canonical_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "repository_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_kind": {
+      "enum": [
+        "third_party_upstream",
+        "third_party_fork",
+        "owned_project_pilot"
+      ]
+    },
+    "upstream_repository_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fork_relationship": {
+      "enum": [
+        "not_a_fork",
+        "fork_of_registered_upstream",
+        "fork_upstream_unknown",
+        "not_applicable"
+      ]
+    },
+    "pinned_revision": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Commit SHA of the revision actually inspected; null until pinned."
+    },
+    "default_branch": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "role": {
+      "enum": [
+        "reference_candidate",
+        "approved_reference",
+        "owned_prospective_pilot",
+        "owned_retrospective_pilot"
+      ]
+    },
+    "status": {
+      "enum": [
+        "candidate",
+        "registered",
+        "assessment_pending",
+        "approved_for_research",
+        "on_hold",
+        "rejected",
+        "archived"
+      ]
+    },
+    "licence_status": {
+      "enum": [
+        "known",
+        "unclear",
+        "no_license_file_found",
+        "not_assessed",
+        "not_applicable"
+      ]
+    },
+    "licence_identifier": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "terms_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "source_assessment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "research_scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "known_restrictions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "discovered_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "last_reviewed_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "specification_version": {
+      "const": "0.1.0"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source_kind": {
+            "const": "owned_project_pilot"
+          }
+        },
+        "required": [
+          "source_kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "role": {
+            "enum": [
+              "owned_prospective_pilot",
+              "owned_retrospective_pilot"
+            ]
+          },
+          "fork_relationship": {
+            "const": "not_applicable"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source_kind": {
+            "const": "third_party_fork"
+          }
+        },
+        "required": [
+          "source_kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "fork_relationship": {
+            "enum": [
+              "fork_of_registered_upstream",
+              "fork_upstream_unknown"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
