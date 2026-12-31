@@ -1,0 +1,40 @@
+{
+  "name": "CEF protected default branch (activation template)",
+  "target": "branch",
+  "enforcement": "active",
+  "conditions": {
+    "ref_name": {
+      "include": [
+        "~DEFAULT_BRANCH"
+      ],
+      "exclude": []
+    }
+  },
+  "rules": [
+    {
+      "type": "deletion"
+    },
+    {
+      "type": "non_fast_forward"
+    },
+    {
+      "type": "pull_request",
+      "parameters": {
+        "required_approving_review_count": 1,
+        "dismiss_stale_reviews_on_push": true,
+        "require_code_owner_review": false,
+        "require_last_push_approval": true,
+        "required_reviewers": [],
+        "required_status_checks": [
+          {
+            "context": "CEF governance validation",
+            "integration_id": null
+          }
+        ],
+        "strict_required_status_checks_policy": true
+      }
+    }
+  ],
+  "bypass_actors": [],
+  "_cef_note": "Template only. GitHub must accept and activate this ruleset through repository/org settings or API. This file does not enforce anything by being committed. Confirm availability/plan and verify the active ruleset after configuration."
+}
