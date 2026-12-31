@@ -1,0 +1,35 @@
+{
+  "id": "CEF-REPO-IDB-VFS",
+  "canonical_url": "https://github.com/cttricks/idb-vfs",
+  "owner": "cttricks",
+  "repository_name": "idb-vfs",
+  "source_kind": "third_party_upstream",
+  "upstream_repository_id": null,
+  "fork_relationship": "not_a_fork",
+  "pinned_revision": null,
+  "default_branch": "master",
+  "role": "reference_candidate",
+  "status": "assessment_pending",
+  "licence_status": "known",
+  "licence_identifier": "Apache-2.0",
+  "terms_url": null,
+  "source_assessment_id": "SRC-RESTORE-0003",
+  "research_scope": [
+    "IndexedDB-backed persistence",
+    "Virtual file and directory models",
+    "Content versioning and hash-based deduplication",
+    "Restore of prior file versions"
+  ],
+  "known_restrictions": [
+    "The project depends on Dexie; dependency and transitive notices require review if reuse is later considered.",
+    "A virtual filesystem is not automatically the correct storage model for Strata packages."
+  ],
+  "discovered_at": "2026-12-31T03:37:00Z",
+  "last_reviewed_at": "2026-12-31T03:37:00Z",
+  "notes": [
+    "Candidate recovered from the previously agreed five-repository Strata Restore Point shortlist.",
+    "Only repository README, top-level licence and/or package metadata were reviewed for intake. No source-code inspection, execution, benchmarking or copying is authorised.",
+    "Revision is not pinned. Pin an exact commit before any approved research."
+  ],
+  "specification_version": "0.1.0"
+}
