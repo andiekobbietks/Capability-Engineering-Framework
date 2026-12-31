@@ -1,6 +1,8 @@
 # Strata Restore Point: First CEF Case Study
 
-**Status:** Planned case study. The current Strata implementation has not yet been assessed in this repository.
+**Status:** Initial repository-level implementation baseline recorded. The current Strata implementation has been inspected at commit [`8ef45b46f3fa6c65a97cf10fc73a5c2fd920b4a4`](https://github.com/andiekobbietks/Strata_Studios/commit/8ef45b46f3fa6c65a97cf10fc73a5c2fd920b4a4). This is not a runtime validation or complete code audit.
+
+**Baseline:** [Initial Restore Point implementation baseline](baseline/README.md).
 
 ## Purpose and relationship to CEF
 
@@ -27,16 +29,16 @@ The following are capability areas and requirements to verify, not assertions th
 
 ## Required stages
 
-1. Identify the authoritative Strata repository, relevant application architecture and baseline commit.
-2. Inspect the current Restore Point implementation, tests, formats, data models and documented behaviour.
+1. Record the authoritative Strata repository, relevant application architecture and inspected baseline commit.
+2. Trace the existing Restore Point implementation, tests, formats, data models and documented behaviour.
 3. Recover and verify the original shortlist of third-party research repositories. Do not substitute unrelated candidates or guess missing repository identities.
 4. Assess each candidate's authority, upstream/fork lineage, licence, notices, terms, dependencies and permitted research methods before source inspection or execution.
-5. Produce evidence-backed capability records and implementation-neutral behavioural specifications.
-6. Compare candidate approaches and document reuse, adaptation, independent implementation, defer or reject decisions.
+5. Convert confirmed gaps into evidence-backed capability records and implementation-neutral behavioural specifications.
+6. Compare candidate approaches against those gaps and document reuse, adaptation, independent implementation, defer or reject decisions.
 7. Specify integrity, atomicity, consistency, retention, rollback, corruption handling, compatibility and failure semantics.
-8. Implement approved requirements within Strata's existing architecture and verify them with automated tests.
-9. Evaluate SDK boundaries only after stable contracts and evidence exist.
-10. Extract, version and integrate the SDK back into Strata; progress through Alpha, Beta, Release Candidate and Stable 1.0.
+8. Improve the existing Strata implementation and verify approved requirements with automated tests.
+9. Evaluate reusable component, library, service, SDK or other product boundaries only when justified by stable contracts and evidence.
+10. Productise only if the evidence supports it, then version and integrate the resulting deliverable back into Strata.
 
 ## Proposed SDK direction (not yet approved)
 
