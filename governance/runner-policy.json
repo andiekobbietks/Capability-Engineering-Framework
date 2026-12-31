@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "policy_id": "CEF-RUNNER-001",
+  "objective": "Reduce duplicate GitHub Actions runs and bound concurrency without claiming to increase included runner minutes or guarantee capacity.",
+  "defaults": {
+    "concurrency_group": "${{ github.workflow }}-${{ github.ref }}",
+    "cancel_in_progress": true,
+    "max_parallel": 1,
+    "timeout_minutes": 15
+  },
+  "rules": [
+    {
+      "id": "RUN-001",
+      "requirement": "Every validation workflow must define a concurrency group scoped to workflow and ref.",
+      "enforcement": "workflow_lint"
+    },
+    {
+      "id": "RUN-002",
+      "requirement": "Superseded CI runs on the same ref may be cancelled.",
+      "enforcement": "workflow_review"
+    },
+    {
+      "id": "RUN-003",
+      "requirement": "Release, deployment, migration and other non-interruptible jobs must not use cancel-in-progress true.",
+      "enforcement": "workflow_review"
+    },
+    {
+      "id": "RUN-004",
+      "requirement": "Matrix jobs must set a deliberate max-parallel value.",
+      "enforcement": "workflow_review"
+    },
+    {
+      "id": "RUN-005",
+      "requirement": "Jobs must have a timeout appropriate to their work.",
+      "enforcement": "workflow_lint"
+    },
+    {
+      "id": "RUN-006",
+      "requirement": "Do not use one global concurrency group across unrelated workflows or branches.",
+      "enforcement": "workflow_review"
+    }
+  ],
+  "limits": [
+    "Concurrency groups coordinate jobs; they do not increase GitHub Actions quota or guarantee runner availability.",
+    "max-parallel limits matrix fan-out within a job, not total repository-wide concurrent jobs.",
+    "GitHub-hosted runner availability and usage limits remain controlled by GitHub plan/account settings."
+  ],
+  "version": "1.0.0"
+}
