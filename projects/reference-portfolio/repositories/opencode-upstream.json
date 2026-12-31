@@ -1,0 +1,33 @@
+{
+  "id": "CEF-REPO-OPENCODE-UPSTREAM",
+  "canonical_url": "https://github.com/anomalyco/opencode",
+  "owner": "anomalyco",
+  "repository_name": "opencode",
+  "source_kind": "third_party_upstream",
+  "upstream_repository_id": null,
+  "fork_relationship": "not_a_fork",
+  "pinned_revision": "cd109ac1164d2e32a6eafd5cc4da975f5106cef6",
+  "default_branch": "dev",
+  "role": "reference_candidate",
+  "status": "assessment_pending",
+  "licence_status": "known",
+  "licence_identifier": "MIT",
+  "terms_url": null,
+  "source_assessment_id": "SRC-OPENCODE-0001",
+  "research_scope": [
+    "Candidate evaluation for coding-agent capabilities, tool integration, extensibility and repository automation; source inspection is not yet approved."
+  ],
+  "known_restrictions": [
+    "Preserve MIT copyright and permission notice if reuse is later approved.",
+    "Do not infer that the user's fork grants rights beyond the upstream licence.",
+    "No source-code research or runtime execution is approved by this candidate record."
+  ],
+  "discovered_at": "2026-12-31T00:00:00Z",
+  "last_reviewed_at": "2026-12-31T00:00:00Z",
+  "notes": [
+    "Candidate identified from prior work on the user's own fork, which GitHub identifies as a fork of anomalyco/opencode.",
+    "The user's fork is opencode-deep-research-browser and is not a separate third-party reference source.",
+    "Upstream repository metadata and LICENSE were checked; broader terms and method-specific permissions remain unassessed."
+  ],
+  "specification_version": "0.1.0"
+}

@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.0.0",
+  "id": "SRC-OPENCODE-0001",
+  "source": {
+    "name": "OpenCode",
+    "source_type": "git_repository",
+    "canonical_location": "https://github.com/anomalyco/opencode",
+    "revision_or_version": "dev@cd109ac1164d2e32a6eafd5cc4da975f5106cef6",
+    "owner_or_publisher": "anomalyco",
+    "owner_status": "identified",
+    "discovered_at": "2026-12-31T00:00:00Z",
+    "access_requirements": [
+      "Public GitHub repository"
+    ]
+  },
+  "project_scope": {
+    "project_id": "cef-reference-portfolio",
+    "purpose": "Preliminary candidate assessment for possible multi-repository capability discovery. This record does not authorise source-code inspection or execution.",
+    "capability_scope": [
+      "Coding-agent architecture",
+      "Tool and integration model",
+      "Extensibility mechanisms",
+      "Repository automation patterns"
+    ],
+    "jurisdiction": [
+      "United Kingdom"
+    ]
+  },
+  "authority_and_terms": {
+    "access_authority": "public_access_only",
+    "licence_status": "identified",
+    "licence_identifier": "MIT",
+    "terms_status": "not_reviewed",
+    "evidence_refs": [
+      "GitHub repository metadata and upstream LICENSE file were checked during candidate intake; formal evidence records have not yet been created."
+    ],
+    "legal_review_required": true,
+    "notes": "The upstream repository metadata identifies an MIT licence and the LICENSE file was read. This is not a complete review of repository terms, file-level notices, dependencies, patents, trademarks or all relevant rights. Public accessibility is not treated as blanket permission for every research method."
+  },
+  "methods": [
+    {
+      "method": "read_source_files",
+      "disposition": "unclear_legal_review_required",
+      "conditions": [
+        "Do not begin source-code inspection under this assessment.",
+        "Complete terms, notices and scope review; approve a revised assessment first."
+      ],
+      "rationale": "The top-level MIT licence is identified, but the assessment is preliminary and the CEF research execution profile is not verified.",
+      "evidence_refs": []
+    },
+    {
+      "method": "run_software",
+      "disposition": "unclear_legal_review_required",
+      "conditions": [
+        "No execution, installation or runtime testing until separately assessed and approved."
+      ],
+      "rationale": "Runtime behaviour, dependencies, network access and execution risks have not been assessed.",
+      "evidence_refs": []
+    },
+    {
+      "method": "copy_snippets",
+      "disposition": "prohibited",
+      "conditions": [],
+      "rationale": "No source expression is authorised for copying by this preliminary candidate assessment.",
+      "evidence_refs": []
+    },
+    {
+      "method": "retain_screenshots",
+      "disposition": "unclear_legal_review_required",
+      "conditions": [
+        "Do not retain source-derived screenshots until the evidence and handling scope is approved."
+      ],
+      "rationale": "Evidence retention and redistribution conditions have not been reviewed.",
+      "evidence_refs": []
+    }
+  ],
+  "clean_room_boundary": {
+    "source_inspectors": [
+      "Not yet designated"
+    ],
+    "implementation_access": "no_source_access",
+    "workspace_separation": "No implementation workspace or research workspace has been approved for this source.",
+    "permitted_handoff": [
+      "Repository identity, pinned revision, top-level licence identification and this preliminary assessment record."
+    ],
+    "prohibited_handoff": [
+      "Source code, copied comments, distinctive documentation text, screenshots, logs or other source-derived material not specifically approved."
+    ],
+    "exception_process": "Project owner must approve a revised source assessment after method, terms, evidence handling and execution controls have been reviewed. Obtain competent legal review for unresolved material rights questions."
+  },
+  "execution_profile": {
+    "profile_id": "CEF-RESEARCH-RO-PENDING",
+    "filesystem_mode": "unknown",
+    "credential_scope": "unknown",
+    "network_policy": "unknown",
+    "tool_allowlist": [
+      "GitHub repository metadata read",
+      "GitHub LICENSE file read for candidate intake only"
+    ],
+    "enforcement_status": "unknown",
+    "evidence_refs": [],
+    "limitations": [
+      "The connected GitHub integration exposes both read and write operations and is not established as technically read-only.",
+      "No sandbox, tool gateway, filesystem isolation or audit enforcement has been verified for this research session."
+    ]
+  },
+  "risks": [
+    {
+      "id": "R-OPENCODE-001",
+      "description": "Top-level licence review may not cover every file, dependency, asset or relevant term.",
+      "severity": "moderate",
+      "treatment": "Review notices, dependencies and applicable terms before approving source research or reuse.",
+      "status": "open",
+      "owner": "Project owner"
+    },
+    {
+      "id": "R-OPENCODE-002",
+      "description": "Current connected GitHub integration is not a technically enforced read-only research boundary.",
+      "severity": "high",
+      "treatment": "Do not begin source inspection under this assessment; define and verify an appropriate read-only execution profile or explicitly approve a lower-assurance alternative.",
+      "status": "open",
+      "owner": "Project owner"
+    },
+    {
+      "id": "R-OPENCODE-003",
+      "description": "The user's fork may contain local changes and inherited upstream behaviour, creating a risk of double-counting or unclear provenance.",
+      "severity": "moderate",
+      "treatment": "Keep the upstream and user-owned fork as distinct lineage records; attribute observations to exact repository and commit.",
+      "status": "open",
+      "owner": "Project owner"
+    }
+  ],
+  "disposition": "on_hold",
+  "approval": {
+    "approver": "NOT APPROVED",
+    "decision_date": "2026-12-31T00:00:00Z",
+    "scope": "Candidate registration and preliminary metadata/licence identification only. No source-code inspection, execution, benchmarking, scraping, copying or reuse.",
+    "conditions": [
+      "Do not treat this as approval to research or reuse source code.",
+      "Complete terms and notice review.",
+      "Establish an enforceable research execution profile or document an explicitly approved alternative.",
+      "Review and approve a revised assessment before source inspection."
+    ],
+    "expires_at": null,
+    "decision_rationale": "Candidate source only. Assessment remains on hold because the full terms/method review and technical enforcement profile are incomplete."
+  },
+  "review_triggers": [
+    "Before any source-code inspection or runtime execution",
+    "Before retaining source-derived evidence",
+    "Before copying, adapting or redistributing any source material",
+    "When upstream revision, licence, terms or research scope changes",
+    "When the research execution profile changes"
+  ]
+}
