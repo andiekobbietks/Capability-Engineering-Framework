@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.0.0",
+  "id": "SRC-RESTORE-0004",
+  "source": {
+    "name": "StateKeeper",
+    "source_type": "git_repository",
+    "canonical_location": "https://github.com/ersinkoc/StateKeeper",
+    "revision_or_version": "default branch main; exact commit not pinned",
+    "owner_or_publisher": "ersinkoc",
+    "owner_status": "identified",
+    "discovered_at": "2026-12-31T03:37:00Z",
+    "access_requirements": [
+      "Public GitHub repository"
+    ]
+  },
+  "project_scope": {
+    "project_id": "strata-restore",
+    "purpose": "Preliminary source intake for the recovered Restore Point reference shortlist. This record does not authorise source-code inspection, execution, benchmarking or reuse.",
+    "capability_scope": [
+      "Snapshot, command and patch history strategies",
+      "Pluggable history architecture",
+      "Branching and persistence extension points",
+      "History API and lifecycle behaviour"
+    ],
+    "jurisdiction": [
+      "United Kingdom"
+    ]
+  },
+  "authority_and_terms": {
+    "access_authority": "public_access_only",
+    "licence_status": "identified",
+    "licence_identifier": "MIT",
+    "terms_status": "not_reviewed",
+    "evidence_refs": [
+      "Public repository README and top-level licence/package metadata were checked during intake. Full terms, notices, dependencies and asset-level rights have not been reviewed."
+    ],
+    "legal_review_required": true,
+    "notes": "A top-level licence identifier is not a complete rights assessment. Public accessibility is not blanket permission for every research method, execution, copying or reuse."
+  },
+  "methods": [
+    {
+      "method": "read_source_files",
+      "disposition": "unclear_legal_review_required",
+      "conditions": [
+        "Do not inspect implementation source until terms, notices, scope and the research execution profile have been reviewed and this assessment is revised and approved."
+      ],
+      "rationale": "Candidate intake only; no source-inspection approval has been granted.",
+      "evidence_refs": []
+    },
+    {
+      "method": "run_software",
+      "disposition": "unclear_legal_review_required",
+      "conditions": [
+        "No installation, execution, runtime testing or benchmarking until separately assessed and approved."
+      ],
+      "rationale": "Dependencies, runtime behaviour, network access and execution risks have not been assessed.",
+      "evidence_refs": []
+    },
+    {
+      "method": "copy_snippets",
+      "disposition": "prohibited",
+      "conditions": [],
+      "rationale": "No source expression is authorised for copying by this preliminary assessment.",
+      "evidence_refs": []
+    },
+    {
+      "method": "retain_screenshots",
+      "disposition": "unclear_legal_review_required",
+      "conditions": [
+        "Do not retain source-derived screenshots until evidence handling and retention scope are approved."
+      ],
+      "rationale": "Evidence retention and redistribution conditions have not been reviewed.",
+      "evidence_refs": []
+    }
+  ],
+  "clean_room_boundary": {
+    "source_inspectors": [
+      "Not yet designated"
+    ],
+    "implementation_access": "no_source_access",
+    "workspace_separation": "No separate research/implementation workspaces or formal clean-room team boundary have been established for this source.",
+    "permitted_handoff": [
+      "Repository identity, default branch, top-level licence identification, intake notes and approved neutral requirements created independently."
+    ],
+    "prohibited_handoff": [
+      "Source code, copied comments, distinctive documentation text, screenshots, logs or other unapproved source-derived material."
+    ],
+    "exception_process": "Project owner must approve a revised source assessment after method, terms, evidence handling and technical controls have been reviewed. Obtain competent legal review for material unresolved rights questions."
+  },
+  "execution_profile": {
+    "profile_id": "CEF-RESEARCH-RO-PENDING",
+    "filesystem_mode": "unknown",
+    "credential_scope": "unknown",
+    "network_policy": "unknown",
+    "tool_allowlist": [
+      "GitHub repository metadata read",
+      "README and top-level licence/package metadata read for intake only"
+    ],
+    "enforcement_status": "unknown",
+    "evidence_refs": [],
+    "limitations": [
+      "The connected GitHub integration exposes both read and write operations and is not established as technically read-only.",
+      "No sandbox, tool gateway, filesystem isolation or audit enforcement has been verified for this research session."
+    ]
+  },
+  "risks": [
+    {
+      "id": "R-STATEKEEPER-001",
+      "description": "Top-level licence review may not cover all files, dependencies, assets, notices or applicable terms.",
+      "severity": "moderate",
+      "treatment": "Review notices, dependencies and applicable terms before approving source research or reuse.",
+      "status": "open",
+      "owner": "Project owner"
+    },
+    {
+      "id": "R-STATEKEEPER-002",
+      "description": "No technically enforced read-only research boundary has been verified for the connected GitHub workflow.",
+      "severity": "high",
+      "treatment": "Do not begin source inspection under this assessment; establish and verify appropriate controls or document an explicitly approved lower-assurance approach.",
+      "status": "open",
+      "owner": "Project owner"
+    },
+    {
+      "id": "R-STATEKEEPER-003",
+      "description": "Compare strategy trade-offs against Strata's actual data model and update patterns. Plugin architecture is a candidate design pattern, not an assumed requirement.",
+      "severity": "moderate",
+      "treatment": "Keep the candidate's intended research scope narrow and verify each claimed capability against an exact revision before comparison.",
+      "status": "open",
+      "owner": "Project owner"
+    }
+  ],
+  "disposition": "on_hold",
+  "approval": {
+    "approver": "NOT APPROVED",
+    "decision_date": "2026-12-31T03:37:00Z",
+    "scope": "Candidate registration and preliminary README/licence/metadata intake only. No source-code inspection, execution, benchmarking, scraping, copying, adaptation or reuse.",
+    "conditions": [
+      "Do not treat this as approval to research or reuse source code.",
+      "Complete terms, notices and dependency review.",
+      "Pin an exact commit before any approved research.",
+      "Establish an enforceable research execution profile or document an explicitly approved alternative.",
+      "Review and approve a revised assessment before source inspection."
+    ],
+    "expires_at": null,
+    "decision_rationale": "Candidate source only. Full terms/method review and technical enforcement profile are incomplete."
+  },
+  "review_triggers": [
+    "Before source-code inspection or runtime execution",
+    "Before retaining source-derived evidence",
+    "Before copying, adapting or redistributing source material",
+    "When upstream revision, licence, terms or research scope changes",
+    "When the research execution profile changes"
+  ]
+}
